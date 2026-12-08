@@ -24,6 +24,30 @@
           "value": "刻画这族递归图中哪些最大度只在一个阶数出现，并用 Wythoff 复合数列 AA 逐项实现全部这些最大度。"
         }
       },
+      "review": {
+        "boundary_cases": "J₁ has degree zero and stays in the comparison of positive orders. J₂ supplies the actual first term 1. Vertex label zero and sequence index zero are auxiliary and outside the assertion.",
+        "correspondence": {
+          "conclusion": "A positive value has a singleton order fiber exactly when it occurs in A003622. A single indexed family of original graphs realizes the sequence with uniqueness over all positive orders.",
+          "correspondence": "The classification follows the paragraph before 2.3 and the first paragraph of 2.3. The second conjunct gives the termwise realization stated in the second paragraph of 2.3 and uses the p-graphical definition from §1.",
+          "definitions": "A simple finite underlying graph truncated at n models J_n(x). The ordinary maximum degree uses the same edge rule and vertex labels as in the paper. The integer floor formula models OEIS A003622.",
+          "hypotheses": "The defining function is f(x)=x. The classification uses positive degree values and graph orders at least two. Sequence indices are positive and comparison in the family includes order one.",
+          "reviewer": "site-review-Zcvo3I-AVfaLwszWh56SAEvpghM9Skt_zassVAwFKtI",
+          "scope": "Read the printed family membership memberwise and restrict the graph parameter to the unique positive values. The statement formalizes the complete 2.3 conjecture for the original family.",
+          "source_statement": "Johan Kok, arXiv:2507.16500v1, §2.2, Conjecture 2.3 and its preceding paragraph, printed p. 5. Read the definition in §1 p. 2 and the graph construction in §2 pp. 2–3."
+        },
+        "dependencies": "The graph rule is in §2 and the original 2015 definitions. The frozen Lean target uses Mathlib. The later complete proof reuses the pinned TrureTuring maximum-degree theorem and Beatty complementarity.",
+        "domains": "Finite simple underlying graphs with natural vertex labels and positive orders. Degree values are integral. The floor argument is real and every index used for A003622 is a positive natural.",
+        "evidence": {
+          "audit_sha256": "06783603b0780e1116692495f39cc7d449c7958cae8f78fba4e4aa9bd624bd39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc616a6198f38f0536a10c63437663f8643914e64e34472e0723d991b37b77de"
+        },
+        "nonvacuity": "Both the printed table and the recursive construction give J₂ one edge and show degree 2 at both J₃ and J₄.",
+        "preparer": "site-publication-923531cbcb2255b0662455e7ec5b4cca793b88ba",
+        "reviewer": "site-review-Zcvo3I-AVfaLwszWh56SAEvpghM9Skt_zassVAwFKtI",
+        "source_sha256": "33ee2c00fc018b10c8883d23b2384e3e226eed9271d6bd93aee0547114aa7e82",
+        "target_digest": "ac822c34d22e5ea271d42ea64d3946300b2fadd445086daa44242a941123c9ba"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "923531cbcb2255b0662455e7ec5b4cca793b88ba",
         "sha256": "33ee2c00fc018b10c8883d23b2384e3e226eed9271d6bd93aee0547114aa7e82"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac822c34d22e5ea271d42ea64d3946300b2fadd445086daa44242a941123c9ba"
     }
   }

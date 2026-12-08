@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The table entry at zero is a placeholder. It is excluded from in-degree counts and vertex sets. J₁ has degree zero. J₂ is one edge.",
+      "clause": "linear-jaco-graph",
+      "conclusion": "The recurrence and adjacency define the source graph whose ordinary maximum degree is used.",
+      "definitions": "The table counts earlier j with 1 ≤ j < i and i ≤ R_j. The right endpoint is 2i minus that count. Adjacency makes an edge when the larger endpoint is at most the smaller vertex’s right endpoint.",
+      "dependencies": "Kok’s §2, pp. 2–3 and Definitions 1.1 and 2.1 of arXiv:1506.06538v1 explain the construction. Finset.range, Finset.Icc and SimpleGraph implement the finite counts and graph.",
+      "hypotheses": "Use the defining function f(x)=x and the finite undirected underlying graph on vertex labels 1 through n.",
+      "nonvacuity": "The first three right endpoints are 2, 3, and 5. This agrees with the ordered initial path in the paper and the first two graph orders in Table 1.",
+      "quantifiers": "The recurrence is used at every positive vertex label and the simple graph is defined for each positive order.",
+      "scope_and_credit": "The 2015 Jaco graph definition is due to Johan Kok, Susanth C. and Sunny Joseph Kalayathankal. The 2025 paper specifies f(x)=x and the underlying undirected graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "J₂ uniquely realizes degree 1 and has two maximum-degree vertices. J₃ and J₄ both realize degree 2. Neither the index zero nor degree zero is a classified case.",
+      "clause": "unique-maximum-degree-value",
+      "conclusion": "U(k) expresses exactly one order attaining the value k.",
+      "definitions": "kokMaxDegree coerces the graph’s ordinary maximum degree to ℤ. The uniqueness predicate asserts an attaining order and identifies every other attaining order with it.",
+      "dependencies": "The paragraph before Conjecture 2.3 uses Table 1, column 8 and says appear once. The maximum degree is SimpleGraph.maxDegree.",
+      "hypotheses": "Only positive k enter the classification. The graph of order one has degree zero.",
+      "nonvacuity": "The degree-1 and degree-2 examples exhibit both possible outcomes for U on positive values.",
+      "quantifiers": "An integer k is compared with the maximum degrees at all natural graph orders n ≥ 2.",
+      "scope_and_credit": "Kok’s Conjecture 2.3 concerns the fiber of the degree value over graph orders. The Jaconian set size in Conjecture 2.5 counts vertices in one graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term is a(1)=1, included in the target. The artificial first term mentioned before Conjecture 2.6 belongs to the vertex-label question on p. 6.",
+      "clause": "wythoff-classification",
+      "conclusion": "Both directions are required. Every positive value attained at one order is an A003622 term, and every positive-index term is attained at one order.",
+      "definitions": "kokA003622 t is the integer floor of t times the square of Mathlib’s real golden ratio minus one.",
+      "dependencies": "Conjecture 2.3, p. 5 gives the Wythoff compound sequence AA, offset one. Lean uses Real.goldenRatio and integer floor.",
+      "hypotheses": "The degree is positive and each sequence index in the classification is at least one.",
+      "nonvacuity": "Table 1 and A003622 agree on the initial positive unique values 1, 4, 6, 9, 12, 14, 17.",
+      "quantifiers": "Every positive integer degree value and every positive natural sequence index are within scope, with no upper bounds.",
+      "scope_and_credit": "Johan Kok states the conjecture in arXiv:2507.16500v1. OEIS A003622 supplies the sequence name and formula. TrureTuring PR #25893 proves the classification at the cited fixed Lean declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is included in m and is excluded as a realizing order by positivity. The choice of r(0) is immaterial.",
+      "clause": "infinite-realizing-family",
+      "conclusion": "Each graph realizes a(t) and is in the qualified parameter domain. The same family realizes the entire infinite sequence.",
+      "definitions": "G_t is J_{r(t)}(x). Evaluate the ordinary maximum degree on graphs whose positive degree value has one attaining order.",
+      "dependencies": "The two paragraphs of Conjecture 2.3 give the formula and p-graphical clause. §1 p. 2 defines termwise realization by a family of graphs.",
+      "hypotheses": "The paper uses the Jaco graph family and a qualified maximum-degree parameter. The Lean function on naturals is constrained only at positive sequence indices.",
+      "nonvacuity": "The first term is realized by J₂. The upstream result supplies the explicit witness r(t)=floor(φ·floor(tφ²))−1 for every positive t.",
+      "quantifiers": "A single function r selects the order for each positive index t. Every positive order m is tested for an equal degree value.",
+      "scope_and_credit": "The family membership notation is read as requiring each realizing graph to belong to the original family. The qualified graph parameter is read as ordinary maximum degree restricted to graphs with a positive unique degree value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc616a6198f38f0536a10c63437663f8643914e64e34472e0723d991b37b77de",
+  "repository": "lean4human/L4H-20261208-093204-2461-KokJacoUniqueMaximumDegreeValues",
+  "reviewer_operation": "site-review-Zcvo3I-AVfaLwszWh56SAEvpghM9Skt_zassVAwFKtI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two paragraphs of Conjecture 2.3 and the preceding explanation are represented by the degree-value classification and the infinite termwise family. Both inclusions, the positive index range, the recursive graph, and the restriction on the parameter are explicit. Table 1, J₂ and J₁ check the intended scope and boundary. The neighboring 2.4 asks for orders and uses A035336. The 2.5 parts classify sizes of the maximum-degree vertex set, and 2.6 uses A003622 for vertex labels. These are separate complete statements.",
+  "source_digest": "33ee2c00fc018b10c8883d23b2384e3e226eed9271d6bd93aee0547114aa7e82",
+  "target_id": "proposition"
+}
